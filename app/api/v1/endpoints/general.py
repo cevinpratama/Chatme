@@ -7,18 +7,16 @@ from app.schemas.schemas import ChatRequest, ChatResponse
 
 router = APIRouter()
 
-@router.get("/")
+@router.get("/checkdb")
 async def check_db(db:AsyncSession = Depends(get_db)):
+    
     await db.execute(text("SELECT 1"))
     return {"status": "Database Connect"}
 
 
-@router.get("/")
+@router.get("/env")
 def test_v1():
     
     return{"message": f"{settings.AI_APIKEY}"}
 
 
-@router.post("/", response_model =ChatResponse)
-def chat(request: ChatRequest):
-    return {"ai_reply":f"yakin abang nanya ini? {request.user_message}"}
