@@ -4,6 +4,7 @@ class Settings(BaseSettings):
     API_V1_STR: str = "/api/v1"
 
     AI_APIKEY : str
+    DATABASE_URL: str
 
     model_config = SettingsConfigDict(env_file = ".env", extra="ignore")
 
